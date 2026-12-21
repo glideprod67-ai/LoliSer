@@ -1,0 +1,53 @@
+/* LoliSer — верхняя панель и окно оригинального сайта для Windows-версии */
+.ls-site-layer{
+  position:absolute; inset:0; z-index:90; display:flex; flex-direction:column;
+  background:var(--bg); overflow:hidden;
+}
+.ls-site-layer[hidden]{display:none}
+.ls-site-bar{
+  display:flex; align-items:center; gap:6px; flex:none;
+  padding:8px 8px; min-height:56px;
+  background:rgba(15,9,26,.96); border-bottom:1px solid var(--line);
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.ls-site-btn{
+  width:40px; height:40px; flex:none; border-radius:14px;
+  display:grid; place-items:center; color:var(--accent-2);
+  background:rgba(var(--accent-rgb),.11); border:1px solid rgba(190,150,255,.22);
+  transition:background .18s var(--ease),transform .18s var(--ease),color .18s var(--ease);
+}
+.ls-site-btn:hover{background:rgba(var(--accent-rgb),.2)}
+.ls-site-btn:active{transform:scale(.94)}
+.ls-site-btn .ic{width:20px; height:20px}
+.ls-site-btn.is-on{color:#fff; background:rgba(var(--accent-rgb),.32); border-color:rgba(var(--accent-2-rgb),.5)}
+.ls-site-btn.is-on .ic{fill:rgba(var(--accent-2-rgb),.45)}
+.ls-site-pill{
+  flex:1; min-width:0; height:38px; margin:0 4px; padding:0 14px;
+  display:flex; align-items:center; gap:8px; border-radius:999px;
+  background:rgba(var(--surface),.92); border:1px solid var(--line-strong);
+  color:#efe6ff; font-size:13px; font-weight:600;
+}
+.ls-site-pill .ic{width:15px; height:15px; color:var(--accent-2)}
+.ls-site-pill span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ls-site-progress{height:2px; flex:none; background:rgba(var(--accent-rgb),.12); overflow:hidden; opacity:0; transition:opacity .2s}
+.ls-site-progress.is-on{opacity:1}
+.ls-site-progress i{
+  display:block; width:38%; height:100%; border-radius:2px;
+  background:linear-gradient(90deg,var(--accent-3),var(--accent),var(--accent-2));
+  animation:lsSlide 1.1s ease-in-out infinite;
+}
+@keyframes lsSlide{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
+.ls-site-slot{flex:1; min-height:0; position:relative; background:#0b0714}
+
+/* уведомления поверх верхней панели, пока открыт оригинальный сайт */
+.ls-site-toast-wrap{
+  position:absolute; top:6px; left:10px; right:10px; height:44px; z-index:5;
+  display:flex; align-items:center; justify-content:center; pointer-events:none;
+}
+.ls-site-toast-wrap .toast{
+  height:42px; max-width:100%; min-width:0; padding:8px 14px 8px 10px;
+  background:rgba(26,17,44,.98); border-color:rgba(190,150,255,.45);
+}
+.ls-site-toast-wrap .toast > span:not(.toast-ic){
+  min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}

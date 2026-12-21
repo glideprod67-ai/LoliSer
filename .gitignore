@@ -7,6 +7,11 @@ android/debug.keystore
 *.keystore
 *.jks
 
+# Windows (Electron)
+node_modules/
+dist/
+*.log
+
 # Временные файлы
 .tmp/
 __pycache__/

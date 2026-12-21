@@ -1,0 +1,55 @@
+{
+  "name": "loliser",
+  "productName": "LoliSer",
+  "version": "1.0.0",
+  "description": "LoliSer — приватный браузер: поиск без истории, оригинальные сайты, загрузки, блокировка рекламы и ИИ-собеседник Loline",
+  "author": "Narezany",
+  "license": "MIT",
+  "private": true,
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis zip --publish never",
+    "dist:dir": "electron-builder --win dir --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "app.loliser.browser",
+    "productName": "LoliSer",
+    "copyright": "Copyright © 2026 Narezany",
+    "directories": {
+      "output": "dist",
+      "buildResources": "desktop/build"
+    },
+    "files": [
+      "index.html",
+      "manifest.webmanifest",
+      "assets/**/*",
+      "desktop/**/*",
+      "!desktop/build/**",
+      "package.json"
+    ],
+    "win": {
+      "icon": "desktop/build/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "zip", "arch": ["x64"] }
+      ],
+      "artifactName": "LoliSer-${version}-win-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LoliSer",
+      "uninstallDisplayName": "LoliSer",
+      "runAfterFinish": true,
+      "artifactName": "LoliSer-Setup-${version}.${ext}"
+    }
+  }
+}

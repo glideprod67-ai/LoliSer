@@ -1,0 +1,64 @@
+name: Windows build
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Тег релиза для загрузки файлов (например, v1.0). Пусто — только артефакт сборки."
+        required: false
+        default: ""
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build LoliSer for Windows
+        run: npm run dist
+
+      - name: Show artifacts
+        shell: pwsh
+        run: Get-ChildItem dist | Select-Object Name, Length
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LoliSer-windows
+          if-no-files-found: error
+          path: |
+            dist/*.exe
+            dist/*.zip
+
+      - name: Upload to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.release != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.release }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          TAG="$RELEASE_TAG"
+          if [ -z "$TAG" ]; then TAG="$REF_NAME"; fi
+          if [ -z "$TAG" ]; then echo "No release tag"; exit 0; fi
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "LoliSer ${TAG#v}" --notes "LoliSer ${TAG#v}: Android APK, установщик и portable-архив для Windows."
+          fi
+          gh release upload "$TAG" dist/*.exe dist/*.zip --clobber

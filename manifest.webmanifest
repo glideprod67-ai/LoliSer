@@ -1,0 +1,19 @@
+{
+  "name": "LoliSer — анонимный браузер",
+  "short_name": "LoliSer",
+  "description": "LoliSer — приватный браузер: поиск без истории, читалка страниц, вкладки, закладки и ИИ-собеседник Loline.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090512",
+  "theme_color": "#0b0714",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

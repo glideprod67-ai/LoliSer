@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#0b0714">
+  <meta name="description" content="LoliSer — анонимный браузер: приватный поиск, читалка, вкладки, закладки и ИИ-чат Loline.">
+  <title>LoliSer — анонимный браузер</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/logo.png" as="image">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/splash.css">
+  <link rel="stylesheet" href="assets/css/ui.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/screens.css">
+  <link rel="stylesheet" href="assets/css/settings.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/browser.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/pages-chat.css">
+  <link rel="stylesheet" href="assets/css/reader.css">
+</head>
+<body>
+
+<!-- ============ SVG ICON SPRITE ============ -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.6 12 3.8l8.5 6.8"/><path d="M5.5 9.2v9.3a1.5 1.5 0 0 0 1.5 1.5h3.2v-5.6h3.6V20H17a1.5 1.5 0 0 0 1.5-1.5V9.2"/></symbol>
+    <symbol id="i-tabs" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="13" height="12.5" rx="3"/><path d="M7.5 7.5V6a2.5 2.5 0 0 1 2.5-2.5h7.5A3 3 0 0 1 20.5 6.5v7.8a2.5 2.5 0 0 1-2.5 2.5h-1.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.8 5.8v5.5c0 4.4 2.9 8 7.2 9.7 4.3-1.7 7.2-5.3 7.2-9.7V5.8L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2.1"/><path d="M4 17h3"/><path d="M11 17h9"/><circle cx="9" cy="17" r="2.1"/><path d="M4 12h1.5"/><path d="M9.5 12H20"/><circle cx="7.5" cy="12" r="2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.6 4.6"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.2" width="6" height="11" rx="3"/><path d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.7v3.1"/><path d="M8.8 20.8h6.4"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19.5 12h-15"/><path d="m10.5 6-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19.5v-15"/><path d="m6 10.5 6-6 6 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.2" width="14" height="10.3" rx="3"/><path d="M8.3 10.2V7.7a3.7 3.7 0 0 1 7.4 0v2.5"/><circle cx="12" cy="15.3" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5.5 9.5 6.5 6.5 6.5-6.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><circle cx="5.2" cy="12" r="1.35" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.35" fill="currentColor" stroke="none"/><circle cx="18.8" cy="12" r="1.35" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 0-14.3-4.7L4 8.6"/><path d="M4 4.2v4.4h4.4"/><path d="M4 12.5a8 8 0 0 0 14.3 4.7l1.7-1.8"/><path d="M20 19.8v-4.4h-4.4"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.3 4.6A1.8 1.8 0 0 1 8.1 3h7.8a1.8 1.8 0 0 1 1.8 1.6V21l-5.7-3.5L6.3 21V4.6Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.3v5l3.2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3.5c.6 4.3 2.5 6.2 6.8 6.8-4.3.6-6.2 2.5-6.8 6.8-.6-4.3-2.5-6.2-6.8-6.8 4.3-.6 6.2-2.5 6.8-6.8Z"/><path d="M18.5 14.5c.3 2 1.2 2.9 3.2 3.2-2 .3-2.9 1.2-3.2 3.2-.3-2-1.2-2.9-3.2-3.2 2-.3 2.9-1.2 3.2-3.2Z" fill="currentColor" stroke="none"/><path d="M5 15.5c.2 1.3.8 1.9 2.1 2.1-1.3.2-1.9.8-2.1 2.1-.2-1.3-.8-1.9-2.1-2.1 1.3-.2 1.9-.8 2.1-2.1Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.4A2.9 2.9 0 0 1 6.9 3.5h10.2A2.9 2.9 0 0 1 20 6.4v6.9a2.9 2.9 0 0 1-2.9 2.9h-5.7l-4.6 3.6v-3.6h-.1A2.9 2.9 0 0 1 4 13.3V6.4Z"/><path d="M8.4 8.2h7.2"/><path d="M8.4 11.6h4.4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.8h15"/><path d="M9 6.8V4.9A1.4 1.4 0 0 1 10.4 3.5h3.2A1.4 1.4 0 0 1 15 4.9v1.9"/><path d="m6.5 6.8.9 12a2 2 0 0 0 2 1.8h5.2a2 2 0 0 0 2-1.8l.9-12"/><path d="M10 10.8v5.6"/><path d="M14 10.8v5.6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.2"/><circle cx="12" cy="7.9" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M3.4 12h17.2"/><path d="M12 3.2a13.6 13.6 0 0 1 3.6 8.8 13.6 13.6 0 0 1-3.6 8.8 13.6 13.6 0 0 1-3.6-8.8A13.6 13.6 0 0 1 12 3.2Z"/></symbol>
+    <symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 19.8V10.5a7 7 0 0 1 14 0v9.3l-2.3-1.8-2.3 1.8-2.4-1.8-2.4 1.8-2.3-1.8L5 19.8Z"/><circle cx="9.4" cy="10.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.6" cy="10.4" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.6 12S6 5.9 12 5.9 21.4 12 21.4 12 18 18.1 12 18.1 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M20.5 13.2A8.8 8.8 0 1 1 10.8 3.5a4 4 0 0 0 5.1 4.8 4 4 0 0 0 4.6 4.9Z"/><circle cx="8.4" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="11.8" cy="15.5" r=".9" fill="currentColor" stroke="none"/><circle cx="7.8" cy="15.6" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M5 10.5a7 7 0 0 1 14 0"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0c0 3.2-.4 5.8-1.6 7.8"/><path d="M10.3 12.8a1.8 1.8 0 0 1 3.5 0c0 3-.4 5.1-1.4 6.9"/><path d="M5.3 14.2c.2 2.4 1 4.4 2.2 5.8"/><path d="M19 13.3c-.2 2.8-.8 5.1-1.9 6.9"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13.5 4.5h6v6"/><path d="M19.5 4.5 11 13"/><path d="M10 6.5H6.8a2.3 2.3 0 0 0-2.3 2.3v8.4a2.3 2.3 0 0 0 2.3 2.3h8.4a2.3 2.3 0 0 0 2.3-2.3V14"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.6 3.4 3.8 10.2l6.3 2.5 2.5 6.3 8-15.6Z"/><path d="m10.1 12.7 4.8-4.8"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="8.8" cy="9.5" r="1.5"/><path d="m4.5 17 4.8-4.6 3.5 3.2 2.8-2.5 4.2 3.9"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.2 9.2a13 13 0 0 1 17.6 0"/><path d="M6.2 12.5a8.6 8.6 0 0 1 11.6 0"/><path d="M9.2 15.8a4.3 4.3 0 0 1 5.6 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.3 21c3.8 0 6.5-2.6 6.5-6.2 0-3.2-2.1-5.1-3.6-7.5-.9 1.3-1.6 2-2.6 2.8.2-2.6-.9-5.2-3.1-7.1.1 2.5-1.1 4.4-2.4 6.3-1 1.5-1.8 3.1-1.8 5.2C5.3 18.3 8.2 21 12.3 21Z"/><path d="M12.2 21c-1.7 0-2.9-1.2-2.9-2.9 0-1.4.9-2.3 1.8-3.4.8 1 1.3 1.2 1.9 1.9.5.6 1 1.2 1 2.2 0 1.4-1 2.2-1.8 2.2Z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.8a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M14 10.2a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.3-1.3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.2" y="8.2" width="11.8" height="12" rx="2.6"/><path d="M15.8 8.2V6.4a2.4 2.4 0 0 0-2.4-2.4H6.4A2.4 2.4 0 0 0 4 6.4v7.8a2.4 2.4 0 0 0 2.4 2.4h1.8"/></symbol>
+  </defs>
+</svg>
+<!-- ============ SPLASH / LOADING ============ -->
+<div class="splash" id="splash" role="status" aria-label="Загрузка LoliSer">
+  <div class="splash-glow glow-a"></div>
+  <div class="splash-glow glow-b"></div>
+  <div class="splash-stars" id="splashStars"></div>
+  <button class="splash-skip" id="skipIntro" type="button">Пропустить</button>
+
+  <div class="splash-core">
+    <div class="orbit-scene" aria-hidden="true">
+      <span class="orbit orbit-1"></span>
+      <span class="orbit orbit-2"></span>
+      <span class="orbit orbit-3"></span>
+      <span class="orbit-dot od-1"></span>
+      <span class="orbit-dot od-2"></span>
+      <span class="orbit-dot od-3"></span>
+      <div class="orbit-avatar">
+        <img src="assets/img/avatar-512.jpg" alt="">
+        <span class="orbit-avatar-shine"></span>
+      </div>
+    </div>
+    <img class="splash-logo" src="assets/img/logo.png" alt="LoliSer">
+    <p class="splash-tagline">Ты в тени. Можно всё.</p>
+    <div class="splash-progress"><div class="splash-progress-bar" id="splashBar"></div></div>
+    <div class="splash-meta">
+      <span id="splashStatus">Запуск защищённого ядра…</span>
+      <span id="splashPercent">0%</span>
+    </div>
+  </div>
+
+  <div class="splash-foot"><span class="status-dot"></span> LoliSer · поиск, читалка и ИИ-чат</div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div class="app" id="app" aria-hidden="true">
+  <div class="ambient" aria-hidden="true">
+    <span class="amb a1"></span><span class="amb a2"></span><span class="amb a3"></span>
+    <span class="amb-grid"></span>
+  </div>
+
+  <main class="screens" id="screens">
+
+    <!-- ============ HOME ============ -->
+    <section class="screen is-active" id="screen-home" data-screen="home">
+      <div class="scroll home-scroll" id="homeScroll">
+
+        <header class="home-head">
+          <button class="brand-btn" type="button" data-nav="home" aria-label="LoliSer — на главную">
+            <img src="assets/img/logo.png" alt="LoliSer" class="brand-logo">
+          </button>
+          <div class="head-right">
+            <button class="status-pill" type="button" id="headShieldPill" data-nav="shield">
+              <span class="status-dot"></span><span id="headShieldText">Щит активен</span>
+            </button>
+            <button class="avatar-btn" type="button" data-action="profile" aria-label="Профиль">
+              <img src="assets/img/avatar-192.jpg" alt="Аватар LoliSer">
+              <span class="avatar-online"></span>
+            </button>
+          </div>
+        </header>
+
+        <section class="hero">
+          <p class="eyebrow reveal"><span class="eyebrow-dot"></span><span id="heroEyebrow">Приватный браузер</span></p>
+          <h1 class="hero-title reveal">Ты в тени.<br><span class="grad-text">Можно всё.</span></h1>
+        </section>
+
+        <section class="search-wrap reveal" id="searchWrap">
+          <form class="search-bar" id="searchForm" autocomplete="off" role="search">
+            <span class="search-ic"><svg class="ic"><use href="#i-search"/></svg></span>
+            <input id="searchInput" type="search" placeholder="Поиск или адрес сайта" enterkeyhint="search" aria-label="Поиск или адрес сайта" spellcheck="false">
+            <button type="button" class="search-mic" id="micBtn" aria-label="Голосовой поиск">
+              <svg class="ic"><use href="#i-mic"/></svg>
+            </button>
+            <button type="submit" class="search-go" id="searchGo" aria-label="Найти">
+              <svg class="ic"><use href="#i-arrow-right"/></svg>
+            </button>
+          </form>
+          <div class="suggest-panel" id="suggestPanel"></div>
+          <div class="search-chips" id="searchChips">
+            <button class="chip" type="button" data-search="Что такое Tor?"><svg class="ic"><use href="#i-flame"/></svg>Что такое Tor?</button>
+            <button class="chip" type="button" data-search="Как работает VPN"><svg class="ic"><use href="#i-shield"/></svg>Как работает VPN</button>
+            <button class="chip" type="button" data-search="Как защитить данные?"><svg class="ic"><use href="#i-lock"/></svg>Как защитить данные?</button>
+            <button class="chip" type="button" data-search="Как сайты следят за тобой"><svg class="ic"><use href="#i-eye"/></svg>Как сайты следят за тобой</button>
+            <button class="chip" type="button" data-search="Что такое DNS"><svg class="ic"><use href="#i-globe"/></svg>Что такое DNS</button>
+          </div>
+        </section>
+
+        <button class="chat-cta reveal" type="button" data-action="open-chat">
+          <span class="chat-cta-ic"><svg class="ic"><use href="#i-chat"/></svg></span>
+          <span class="chat-cta-text"><b>Loline — ИИ-чат</b><span>Спроси о чём угодно: ответит сама и найдёт в интернете</span></span>
+          <span class="chat-cta-go"><svg class="ic"><use href="#i-arrow-right"/></svg></span>
+        </button>
+
+        <section class="section reveal">
+          <div class="section-head">
+            <h2 class="section-title">Закладки</h2>
+            <button class="link-btn" type="button" data-action="sheet-bookmarks">Все <svg class="ic"><use href="#i-chevron-right"/></svg></button>
+          </div>
+          <div class="recent-scroll" id="homeBookmarks"></div>
+        </section>
+
+        <section class="section reveal">
+          <div class="section-head">
+            <h2 class="section-title">Открытые вкладки</h2>
+            <button class="link-btn" type="button" data-nav="tabs">Все <svg class="ic"><use href="#i-chevron-right"/></svg></button>
+          </div>
+          <div class="recent-scroll" id="recentTabs"></div>
+        </section>
+
+        <p class="home-foot">LoliSer · поиск, читалка, ИИ-чат и приватность</p>
+      </div>
+    </section>
+
+    <!-- ============ TABS ============ -->
+    <section class="screen" id="screen-tabs" data-screen="tabs">
+      <div class="scroll">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span>Приватный режим</p>
+            <h1 class="page-title">Вкладки <span class="count-badge" id="tabsCountBadge">0</span></h1>
+          </div>
+          <button class="pill-btn" type="button" id="closeAllTabs">Закрыть все</button>
+        </header>
+
+        <div class="private-banner">
+          <div class="private-banner-ic"><svg class="ic"><use href="#i-ghost"/></svg></div>
+          <div>
+            <b>Всё исчезнет само</b>
+            <span>История и cookies этих вкладок не сохраняются на устройстве.</span>
+          </div>
+        </div>
+
+        <button class="new-tab-btn" type="button" id="newTabBtn">
+          <span class="new-tab-plus"><svg class="ic"><use href="#i-plus"/></svg></span>
+          <span>Новая приватная вкладка</span>
+        </button>
+
+        <div class="tabs-grid" id="tabsGrid"></div>
+
+        <div class="empty-state" id="tabsEmpty" hidden>
+          <div class="empty-ic"><svg class="ic"><use href="#i-tabs"/></svg></div>
+          <b>Пока пусто</b>
+          <span>Открой новую вкладку и начни искать без лишних глаз.</span>
+          <button class="btn btn-accent" type="button" data-action="new-tab"><svg class="ic"><use href="#i-plus"/></svg>Открыть вкладку</button>
+        </div>
+
+        <p class="soft-note"><svg class="ic"><use href="#i-shield"/></svg>Вкладки живут только на этом устройстве, пока открыто приложение.</p>
+      </div>
+    </section>
+
+    <!-- ============ SHIELD ============ -->
+    <section class="screen" id="screen-shield" data-screen="shield">
+      <div class="scroll">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span>Приватность</p>
+            <h1 class="page-title">Щит</h1>
+          </div>
+          <button class="status-pill" type="button" id="shieldPagePill" data-action="toggle-pause">
+            <span class="status-dot"></span><span id="shieldPagePillText">Активен</span>
+          </button>
+        </header>
+
+        <section class="card score-card">
+          <div class="score-top">
+            <div class="big-ring" id="shieldRing">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+                <circle class="ring-fill" id="shieldRingFill" cx="60" cy="60" r="52"></circle>
+              </svg>
+              <div class="big-ring-val"><b id="shieldRingVal">100%</b><span>защита</span></div>
+            </div>
+            <div class="score-info">
+              <h2 class="card-title" id="shieldScoreTitle">Ты под щитом</h2>
+              <p class="card-sub" id="shieldScoreSub">Трафик зашифрован,<br>следы запутаны.</p>
+              <div class="score-tags">
+                <span class="tag tag-green"><span class="status-dot"></span>VPN</span>
+                <span class="tag tag-violet"><svg class="ic"><use href="#i-fingerprint"/></svg>Антиотпечаток</span>
+              </div>
+            </div>
+          </div>
+          <div class="score-stats">
+            <div><b id="shieldStatTrackers">47</b><span>трекеров</span></div>
+            <div><b id="shieldStatAds">128</b><span>объявлений</span></div>
+            <div><b id="shieldStatCookies">36</b><span>cookies</span></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title">Защита</h2>
+            <span class="section-note" id="shieldTogglesNote">5 из 5 включено</span>
+          </div>
+          <div class="card list-card" id="shieldToggles"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title">Соединение</h2>
+            <span class="section-note">LoliVPN</span>
+          </div>
+          <div class="card net-card" id="netCard">
+            <div class="net-head">
+              <div class="net-flag" id="netFlag">🇳🇱</div>
+              <div class="net-title">
+                <b id="netCity">Амстердам</b>
+                <span id="netCountry">Нидерланды · узел NL-01</span>
+              </div>
+              <span class="tag tag-green"><span class="status-dot"></span>Онлайн</span>
+            </div>
+            <div class="card-rows">
+              <div class="row"><span>Видимый IP</span><b id="netIp">185.•••.•••.42</b></div>
+              <div class="row"><span>Протокол</span><b>WireGuard</b></div>
+              <div class="row"><span>DNS</span><b>LoliDNS · без логов</b></div>
+            </div>
+            <button class="btn btn-ghost btn-wide" type="button" id="changeLocationBtn">
+              <svg class="ic"><use href="#i-globe"/></svg><span>Сменить локацию</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title">Журнал за сегодня</h2>
+            <span class="section-note">Только на устройстве</span>
+          </div>
+          <div class="card list-card" id="shieldLog"></div>
+        </section>
+
+        <button class="btn btn-ghost btn-wide" type="button" id="resetStatsBtn">
+          <svg class="ic"><use href="#i-refresh"/></svg><span>Сбросить статистику</span>
+        </button>
+        <p class="soft-note"><svg class="ic"><use href="#i-info"/></svg>Блокировка рекламы работает на сайтах по-настоящему; часть остальных показателей щита — условная.</p>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="screen" id="screen-settings" data-screen="settings">
+      <div class="scroll">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span>LoliSer</p>
+            <h1 class="page-title">Настройки</h1>
+          </div>
+          <button class="pill-btn" type="button" data-action="profile">Профиль</button>
+        </header>
+
+        <div class="card profile-card">
+          <div class="profile-avatar"><img src="assets/img/avatar-512.jpg" alt="Аватар LoliSer"></div>
+          <div class="profile-info">
+            <b>Гость LoliSer</b>
+            <span>ID 7F3A · приватный профиль</span>
+            <span class="tag tag-violet"><svg class="ic"><use href="#i-sparkles"/></svg>v1.6</span>
+          </div>
+          <button class="icon-btn" type="button" data-action="profile" aria-label="Открыть профиль"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+        </div>
+
+        <section class="section">
+          <div class="section-head"><h2 class="section-title">Браузер</h2></div>
+          <div class="card list-card">
+            <button class="list-row" type="button" id="rowDefaultBrowser" data-action="default-browser" style="display:none">
+              <span class="row-ic ic-violet"><svg class="ic"><use href="#i-globe"/></svg></span>
+              <span class="row-text"><b>Браузер по умолчанию</b><i id="defaultBrowserValue">Открывать ссылки из других приложений</i></span>
+              <span class="tag tag-violet" id="setDefaultBrowser">Выбрать</span>
+            </button>
+            <div class="list-row">
+              <span class="row-ic ic-cyan"><svg class="ic"><use href="#i-sparkles"/></svg></span>
+              <span class="row-text"><b>Плавные анимации</b><i>Переходы, загрузка и отклик</i></span>
+              <label class="switch"><input type="checkbox" id="setAnimations" checked><span class="switch-track"></span></label>
+            </div>
+            <div class="list-row">
+              <span class="row-ic ic-rose"><svg class="ic"><use href="#i-bookmark"/></svg></span>
+              <span class="row-text"><b>Показывать панель вкладок</b><i>Счётчик на нижней панели</i></span>
+              <label class="switch"><input type="checkbox" id="setTabBadge" checked><span class="switch-track"></span></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head"><h2 class="section-title">Приватность</h2></div>
+          <div class="card list-card">
+            <div class="list-row">
+              <span class="row-ic ic-cyan"><svg class="ic"><use href="#i-shield"/></svg></span>
+              <span class="row-text"><b>Блокировка рекламы</b><i>Убирать баннеры и всплывающие окна на сайтах</i></span>
+              <label class="switch"><input type="checkbox" id="setAdBlock" checked><span class="switch-track"></span></label>
+            </div>
+            <div class="list-row">
+              <span class="row-ic ic-green"><svg class="ic"><use href="#i-ghost"/></svg></span>
+              <span class="row-text"><b>Автоочистка при выходе</b><i>Стирать историю и cookies</i></span>
+              <label class="switch"><input type="checkbox" id="setAutoClear" checked><span class="switch-track"></span></label>
+            </div>
+            <div class="list-row">
+              <span class="row-ic ic-violet"><svg class="ic"><use href="#i-eye"/></svg></span>
+              <span class="row-text"><b>Скрывать счётчики</b><i>Не показывать статистику на главной</i></span>
+              <label class="switch"><input type="checkbox" id="setHideStats"><span class="switch-track"></span></label>
+            </div>
+            <div class="list-row">
+              <span class="row-ic ic-blue"><svg class="ic"><use href="#i-lock"/></svg></span>
+              <span class="row-text"><b>Всегда приватные вкладки</b><i>В LoliSer — всегда включено</i></span>
+              <label class="switch"><input type="checkbox" checked disabled><span class="switch-track"></span></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head"><h2 class="section-title">О приложении</h2></div>
+          <div class="card about-card">
+            <div class="about-brand">
+              <img src="assets/img/logo.png" alt="LoliSer" class="about-logo">
+              <span class="tag tag-violet">v1.0</span>
+            </div>
+            <p>LoliSer — анонимный браузер с характером: приватный поиск, оригинальные сайты, загрузка файлов, блокировка рекламы, вкладки, закладки и ИИ-собеседник Loline. Поиск, сайты, загрузки, блокировка рекламы и чат работают по-настоящему; часть остальных показателей щита — условная.</p>
+            <div class="card-rows">
+              <div class="row"><span>Версия</span><b>v1.0</b></div>
+              <div class="row"><span>ИИ-собеседник</span><b>Loline</b></div>
+              <div class="row"><span>Поиск</span><b>LoliSer Поиск</b></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="settings-actions">
+          <button class="btn btn-ghost btn-wide" type="button" data-action="features">
+            <svg class="ic"><use href="#i-sparkles"/></svg><span>Что умеет LoliSer</span>
+          </button>
+          <button class="btn btn-danger btn-wide" type="button" id="resetDataBtn">
+            <svg class="ic"><use href="#i-trash"/></svg><span>Сбросить данные LoliSer</span>
+          </button>
+        </div>
+        <p class="home-foot">LoliSer · сделано с фиолетовым настроением</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ BOTTOM NAV ============ -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Основная навигация">
+    <button class="nav-item is-active" type="button" data-nav="home">
+      <span class="nav-ic"><svg class="ic"><use href="#i-home"/></svg></span>
+      <span class="nav-label">Главная</span>
+    </button>
+    <button class="nav-item" type="button" data-action="open-chat">
+      <span class="nav-ic"><svg class="ic"><use href="#i-chat"/></svg></span>
+      <span class="nav-label">Чат</span>
+    </button>
+    <button class="nav-item" type="button" data-nav="tabs">
+      <span class="nav-ic"><svg class="ic"><use href="#i-tabs"/></svg><span class="nav-badge" id="navTabsBadge">0</span></span>
+      <span class="nav-label">Вкладки</span>
+    </button>
+    <button class="nav-item" type="button" data-nav="settings">
+      <span class="nav-ic"><svg class="ic"><use href="#i-sliders"/></svg></span>
+      <span class="nav-label">Настройки</span>
+    </button>
+  </nav>
+
+  <!-- ============ BROWSER VIEW ============ -->
+  <section class="browser" id="browserView" aria-hidden="true">
+    <header class="browser-top">
+      <button class="icon-btn br-back" type="button" id="brBackTop" aria-label="Назад"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+      <button class="url-pill" type="button" id="urlPill">
+        <svg class="ic url-lock"><use href="#i-lock"/></svg>
+        <span class="url-domain" id="urlDomain">search.loliser.app</span>
+        <span class="url-shield">щит</span>
+      </button>
+      <button class="icon-btn br-tabs-btn" type="button" id="brTabsBtn" aria-label="Вкладки">
+        <svg class="ic"><use href="#i-tabs"/></svg>
+        <span class="br-count" id="brTabsCount">0</span>
+      </button>
+      <button class="icon-btn" type="button" id="brMenuBtn" aria-label="Меню"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <div class="load-bar" id="loadBar"><span id="loadBarFill"></span></div>
+    </header>
+    <div class="browser-content" id="browserContent" tabindex="-1"></div>
+    <footer class="browser-bottom">
+      <button class="bbtn" type="button" id="brBack" aria-label="Назад"><svg class="ic"><use href="#i-arrow-left"/></svg></button>
+      <button class="bbtn" type="button" id="brForward" aria-label="Вперёд"><svg class="ic"><use href="#i-arrow-right"/></svg></button>
+      <button class="bbtn bbtn-home" type="button" id="brHome" aria-label="На главную"><svg class="ic"><use href="#i-home"/></svg></button>
+      <button class="bbtn" type="button" id="brTabs" aria-label="Вкладки"><svg class="ic"><use href="#i-tabs"/></svg><span class="br-count" id="brTabsCountBottom">0</span></button>
+      <button class="bbtn" type="button" id="brMenu" aria-label="Меню"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </footer>
+  </section>
+
+  <!-- ============ OVERLAYS ============ -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <section class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="sheet-grab" id="sheetGrab"><span></span></div>
+    <header class="sheet-head">
+      <div><h2 id="sheetTitle"></h2><p id="sheetSub"></p></div>
+      <button class="icon-btn" type="button" id="sheetClose" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="sheet-body" id="sheetBody"></div>
+  </section>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+</div>
+
+<noscript><div style="padding:24px;color:#fff;font-family:sans-serif">Для работы LoliSer нужен JavaScript.</div></noscript>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/pages.js"></script>
+<script src="assets/js/pages-apps.js"></script>
+<script src="assets/js/search.js"></script>
+<script src="assets/js/reader.js"></script>
+<script src="assets/js/ai.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

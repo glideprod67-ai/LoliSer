@@ -1,0 +1,15 @@
+# Сборка и артефакты
+*.apk
+*.aab
+*.idsig
+android/build/
+android/debug.keystore
+*.keystore
+*.jks
+
+# Временные файлы
+.tmp/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,64 @@
+/* ============ SPLASH ============ */
+.splash{
+  position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:
+    radial-gradient(70% 45% at 50% 30%, rgba(var(--accent-rgb),.24), transparent 68%),
+    radial-gradient(60% 45% at 20% 95%, rgba(55,80,230,.22), transparent 70%),
+    radial-gradient(60% 40% at 90% 80%, rgba(var(--accent-rgb),.16), transparent 70%),
+    #070311;
+  overflow:hidden; opacity:1; transition:opacity .6s var(--ease),transform .7s var(--ease),filter .6s;
+  padding:calc(var(--safe-t) + 20px) 20px calc(var(--safe-b) + 20px);
+}
+.splash.is-leaving{opacity:0;transform:scale(1.06);filter:blur(8px);pointer-events:none}
+.splash.is-hidden{display:none}
+.splash-glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.splash-glow.glow-a{width:320px;height:320px;top:12%;left:50%;transform:translateX(-50%);background:rgba(var(--accent-rgb),.3);animation:breathe 4s ease-in-out infinite}
+.splash-glow.glow-b{width:280px;height:280px;bottom:4%;right:-100px;background:rgba(60,90,255,.24);animation:breathe 5s ease-in-out infinite reverse}
+@keyframes breathe{50%{transform:translateX(-50%) scale(1.18);opacity:.72}}
+.splash-glow.glow-b{animation-name:breatheB}
+@keyframes breatheB{50%{transform:scale(1.15);opacity:.75}}
+.splash-stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:#fff;opacity:.25;animation:twinkle var(--dur,3s) ease-in-out infinite alternate;animation-delay:var(--delay,0s)}
+@keyframes twinkle{from{opacity:.08;transform:scale(.7)}to{opacity:.85;transform:scale(1.15)}}
+
+.splash-skip{
+  position:absolute;top:calc(var(--safe-t) + 16px);right:18px;z-index:5;
+  padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(20,12,36,.55);
+  color:var(--muted);font-size:12px;font-weight:700;backdrop-filter:blur(10px);transition:.25s;
+}
+.splash-skip:active{transform:scale(.95);color:#fff}
+
+.splash-core{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;max-width:360px}
+.orbit-scene{position:relative;width:204px;height:204px;display:grid;place-items:center;margin-bottom:30px}
+.orbit{position:absolute;border-radius:50%;border:1px solid rgba(var(--accent-rgb),.24);pointer-events:none}
+.orbit-1{inset:0;border-top-color:rgba(var(--accent-2-rgb),.75);border-right-color:rgba(var(--accent-2-rgb),.3);animation:spin 9s linear infinite}
+.orbit-2{inset:15px;border-bottom-color:rgba(var(--accent-2-rgb),.8);border-left-color:rgba(var(--accent-2-rgb),.3);animation:spin 6.5s linear infinite reverse}
+.orbit-3{inset:-20px;border-style:dashed;border-color:rgba(var(--accent-rgb),.16);animation:spin 26s linear infinite}
+.orbit-dot{position:absolute;inset:0;animation:spin 6s linear infinite;pointer-events:none}
+.orbit-dot::before{content:'';position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 14px 3px rgba(var(--accent-rgb),.9)}
+.orbit-dot.od-2{inset:15px;animation:spin 4.6s linear infinite reverse}
+.orbit-dot.od-2::before{background:#8fd8ff;box-shadow:0 0 14px 3px rgba(110,190,255,.85);width:6px;height:6px;top:-3px;margin-left:-3px}
+.orbit-dot.od-3{inset:-20px;animation:spin 13s linear infinite}
+.orbit-dot.od-3::before{width:5px;height:5px;top:-2.5px;margin-left:-2.5px;background:#fff;box-shadow:0 0 12px 2px rgba(255,255,255,.8)}
+.orbit-avatar{
+  position:relative;width:112px;height:112px;border-radius:34px;padding:4px;
+  background:linear-gradient(150deg,rgba(var(--accent-2-rgb),.95),rgba(var(--accent-rgb),.35) 55%,rgba(255,255,255,.1));
+  box-shadow:0 0 0 1px rgba(var(--accent-rgb),.4),0 0 44px rgba(var(--accent-rgb),.55),0 18px 40px rgba(0,0,0,.5);
+  animation:avatarFloat 3.6s ease-in-out infinite;
+}
+.orbit-avatar img{width:100%;height:100%;object-fit:cover;border-radius:30px}
+.orbit-avatar-shine{position:absolute;inset:4px;border-radius:30px;background:linear-gradient(140deg,rgba(255,255,255,.28),transparent 38%);pointer-events:none;mix-blend-mode:screen}
+@keyframes avatarFloat{50%{transform:translateY(-7px) rotate(-1.2deg)}}
+
+.splash-logo{width:min(230px,64vw);height:auto;filter:drop-shadow(0 8px 28px rgba(var(--accent-rgb),.5));animation:logoIn .9s var(--spring) both .12s}
+@keyframes logoIn{from{opacity:0;transform:translateY(14px) scale(.86);filter:blur(8px) drop-shadow(0 8px 28px rgba(var(--accent-rgb),.5))}to{opacity:1;transform:none}}
+.splash-tagline{margin-top:12px;color:#cbbbe6;font-size:13.5px;letter-spacing:.06em;font-weight:600;text-align:center;animation:rise .7s var(--ease) both .3s}
+.splash-progress{position:relative;width:min(232px,62vw);height:5px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:38px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.splash-progress-bar{display:block;height:100%;width:0%;border-radius:inherit;background:linear-gradient(90deg,var(--accent-3),var(--accent),var(--accent-2));box-shadow:0 0 16px rgba(var(--accent-rgb),.9);transition:width .12s linear;position:relative}
+.splash-progress-bar::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:translateX(-100%);animation:shimmer 1.25s linear infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+.splash-meta{display:flex;justify-content:space-between;align-items:center;gap:16px;width:min(248px,66vw);margin-top:11px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.splash-meta #splashStatus{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .2s}
+.splash-meta #splashPercent{color:var(--accent-2);font-variant-numeric:tabular-nums;font-weight:800}
+.splash-foot{position:absolute;bottom:calc(var(--safe-b) + 24px);left:0;right:0;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted-2);font-size:11.5px;font-weight:600;letter-spacing:.02em}
+.splash-foot .status-dot{width:6px;height:6px}
